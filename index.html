@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рынок полиграфии России — карта трендов 2025–2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --paper:#F1EDE3;
+  --card:#FBF9F4;
+  --ink:#1C1A17;
+  --ink-soft:#5B564C;
+  --ink-faint:#8A8477;
+  --line:#D9D2C2;
+  --cyan:#0092C7;
+  --cyan-tint:#DCEEF4;
+  --magenta:#C4006A;
+  --magenta-tint:#F5DCE7;
+  --yellow:#C8930A;
+  --yellow-tint:#F5E9CB;
+  --key:#141311;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans',Arial,sans-serif;
+  line-height:1.55;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px;}
+h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:0;color:var(--ink);}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:var(--cyan);}
+
+.colorbar{display:flex;height:6px;width:100%;}
+.colorbar span{flex:1;}
+.colorbar .c{background:var(--cyan);}
+.colorbar .m{background:var(--magenta);}
+.colorbar .y{background:var(--yellow);}
+.colorbar .k{background:var(--key);}
+
+.masthead{padding:36px 0 22px;border-bottom:1px solid var(--line);}
+.masthead .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.masthead h1{font-size:44px;line-height:1.02;max-width:820px;}
+.masthead p.sub{font-size:16px;color:var(--ink-soft);max-width:640px;margin-top:14px;font-family:'IBM Plex Sans';text-transform:none;letter-spacing:0;}
+
+.regmark{display:inline-block;width:14px;height:14px;border:1.4px solid currentColor;border-radius:50%;position:relative;flex:0 0 auto;}
+.regmark::before,.regmark::after{content:"";position:absolute;background:currentColor;}
+.regmark::before{left:50%;top:-4px;width:1.2px;height:22px;transform:translateX(-50%);}
+.regmark::after{top:50%;left:-4px;height:1.2px;width:22px;transform:translateY(-50%);}
+
+nav.tabs{position:sticky;top:0;background:var(--paper);z-index:10;display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding-top:14px;}
+.tabbtn{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;background:none;border:none;padding:12px 16px;color:var(--ink-faint);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;}
+.tabbtn:hover{color:var(--ink);}
+.tabbtn.active{color:var(--ink);border-bottom-color:var(--magenta);font-weight:500;}
+
+.tab-panel{display:none;padding-top:36px;}
+.tab-panel.active{display:block;}
+
+.section-head{display:flex;align-items:center;gap:10px;color:var(--ink-soft);margin-bottom:6px;}
+.section-head h2{font-size:22px;color:var(--ink-soft);}
+.section-note{font-size:14px;color:var(--ink-faint);max-width:760px;margin:0 0 26px;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0 40px;}
+.stat-card{background:var(--card);padding:18px 16px;}
+.stat-value{font-family:'Big Shoulders Display';font-size:30px;font-weight:800;line-height:1;}
+.stat-label{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.35;}
+
+.summary-list{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:10px;}
+.summary-list li{position:relative;padding-left:26px;font-size:15.5px;}
+.summary-list li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;background:var(--magenta);}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:44px;}
+@media(max-width:820px){.grid-2{grid-template-columns:1fr;}}
+.chart-title{font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono';margin-bottom:14px;}
+.chart-box{position:relative;height:300px;}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12.5px;color:var(--ink-soft);}
+.legend-row span.dot{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:middle;}
+
+.problems-box{background:var(--card);border:1px solid var(--line);padding:22px 24px;margin-bottom:20px;}
+.problems-box h3{font-size:15px;color:var(--ink-soft);margin-bottom:12px;}
+.problems-box ul{margin:0;padding-left:18px;font-size:14.5px;}
+.problems-box li{margin-bottom:6px;}
+
+.detail-panel{background:var(--card);border:1px solid var(--magenta);padding:18px 22px;margin-top:16px;min-height:64px;}
+.detail-panel .dp-title{font-family:'IBM Plex Mono';font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--magenta);margin-bottom:6px;}
+.detail-panel .dp-body{font-size:14.5px;color:var(--ink);}
+.detail-panel .dp-placeholder{color:var(--ink-faint);font-size:14px;}
+
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.filter-btn{font-family:'IBM Plex Mono';font-size:12px;text-transform:uppercase;letter-spacing:.03em;background:var(--card);border:1px solid var(--line);padding:7px 13px;cursor:pointer;color:var(--ink-soft);}
+.filter-btn:hover{border-color:var(--ink-soft);}
+.filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;}
+.regcard{position:relative;background:var(--card);border:1px solid var(--line);padding:20px 20px 18px;}
+.regcard::before,.regcard::after{content:"";position:absolute;width:11px;height:11px;}
+.regcard::before{top:-1px;left:-1px;border-top:1.4px solid var(--ink-soft);border-left:1.4px solid var(--ink-soft);}
+.regcard::after{bottom:-1px;right:-1px;border-bottom:1.4px solid var(--ink-soft);border-right:1.4px solid var(--ink-soft);}
+.card-title{font-family:'Big Shoulders Display';font-weight:700;font-size:18px;text-transform:none;letter-spacing:0;margin-bottom:8px;line-height:1.15;}
+.card-desc{font-size:14px;color:var(--ink-soft);}
+.card-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-family:'IBM Plex Mono';font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;background:var(--cyan-tint);color:#04566F;}
+
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;}
+.search-row input[type=text]{font-family:'IBM Plex Sans';font-size:14px;padding:9px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:220px;}
+.search-row input[type=text]:focus{outline:none;border-color:var(--magenta);}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13.5px;min-width:640px;}
+thead th{text-align:left;font-family:'IBM Plex Mono';font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);background:var(--paper);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--cyan-tint);}
+td.company{font-weight:500;white-space:nowrap;}
+td.region{color:var(--ink-soft);white-space:nowrap;}
+td.src{color:var(--ink-faint);font-size:12.5px;white-space:nowrap;}
+
+.badge{font-family:'IBM Plex Mono';font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;padding:3px 9px;display:inline-block;white-space:nowrap;}
+.badge-vhigh{background:var(--magenta-tint);color:#7A0043;}
+.badge-high{background:var(--cyan-tint);color:#04566F;}
+.badge-mid{background:var(--yellow-tint);color:#7A5A06;}
+.badge-low{background:var(--line);color:var(--ink-soft);}
+
+.top10-wrap{display:grid;grid-template-columns:1fr;gap:0;}
+.chart-box.top10{height:420px;}
+
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+.risk-item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--magenta);padding:14px 18px;}
+.risk-item .rt{font-weight:500;font-size:14.5px;margin-bottom:4px;}
+.risk-item .rd{font-size:13.5px;color:var(--ink-soft);}
+
+.sources-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;}
+@media(max-width:700px){.sources-cols{grid-template-columns:1fr;}}
+.sources-cols ul{padding-left:18px;font-size:13.5px;color:var(--ink-soft);margin:0 0 20px;}
+.sources-cols li{margin-bottom:7px;}
+
+.footnote{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-faint);}
+
+.matrix-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:var(--ink-soft);}
+.matrix-legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+.matrix-legend .tri{display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--magenta);margin-right:6px;vertical-align:middle;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow"><span class="regmark"></span> Аналитический отчёт · открытые источники · 2025–2026</div>
+  <h1>Рынок полиграфии России: карта трендов и точки роста</h1>
+  <p class="sub">Свод пяти независимых ИИ-исследований (Grok, DeepSeek, Gemini, Qwen, Kimi) по открытым источникам: куда движется рынок частных типографий, какие ниши растут и какое мировое ноу-хау — прежде всего китайское — ещё не представлено в России.</p>
+</header>
+<div class="colorbar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+
+<nav class="tabs" id="tabs">
+  <button class="tabbtn active" data-tab="overview">Обзор</button>
+  <button class="tabbtn" data-tab="matrix">Карта трендов</button>
+  <button class="tabbtn" data-tab="niches">Ниши</button>
+  <button class="tabbtn" data-tab="cases">Кейсы</button>
+  <button class="tabbtn" data-tab="world">Мировой опыт</button>
+  <button class="tabbtn" data-tab="top10">Топ-10</button>
+  <button class="tabbtn" data-tab="risks">Риски</button>
+  <button class="tabbtn" data-tab="sources">Источники</button>
+</nav>
+
+<main>
+
+<section class="tab-panel active" id="tab-overview">
+  <div class="section-head"><span class="regmark"></span><h2>Главное</h2></div>
+  <p class="section-note">Семь выводов, которые повторяются во всех пяти источниках.</p>
+  <ul class="summary-list">
+    <li>Упаковка и этикетка для e-commerce — единственный массовый драйвер рынка: 26,6% всей полиграфии, спрос напрямую тянет рост онлайн-торговли (+32% за 9 мес. 2025).</li>
+    <li>Классическая рекламная и издательская печать продолжает падать (визитки, буклеты, газеты, журналы), деньги и мощности перетекают в упаковку и цифровую малотиражку.</li>
+    <li>Автоматизация приёма заказов (web-to-print, CRM-интеграции) стала условием выживания, а не конкурентным преимуществом.</li>
+    <li>Маркировка «Честный знак» и цифровые коды превращают типографию из печатника в технологического интегратора для FMCG и фармы.</li>
+    <li>Экологичность переходит из маркетинга в требование тендеров и крупных корпоративных заказчиков.</li>
+    <li>Импортозамещение оборудования идёт через Китай, но с ростом сроков поставки, издержек и рисков вторичных санкций при расчётах в юанях.</li>
+    <li>Мировое (в первую очередь китайское) ноу-хау — платформы заказа упаковки «от 3D-макета до партии», Single-Pass печать для гофрокартона, RFID в структуре тары — в России почти не представлено, хотя решает конкретные боли рынка.</li>
+  </ul>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-value">707,85</div><div class="stat-label">млрд ₽ — объём рынка полиграфии РФ, 2025</div></div>
+    <div class="stat-card"><div class="stat-value">26,6%</div><div class="stat-label">доля упаковки и тары с печатью в структуре рынка</div></div>
+    <div class="stat-card"><div class="stat-value">+32%</div><div class="stat-label">рост e-commerce в РФ, 9 мес. 2025 (до 8,2 трлн ₽)</div></div>
+    <div class="stat-card"><div class="stat-value">90%</div><div class="stat-label">типографий РФ — малый бизнес, менее 12 сотрудников</div></div>
+    <div class="stat-card"><div class="stat-value">42%</div><div class="stat-label">компаний столкнулись с дефицитом запчастей</div></div>
+    <div class="stat-card"><div class="stat-value">~20%</div><div class="stat-label">рост себестоимости услуг типографий за год</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="chart-title">Динамика рынка полиграфии РФ, млрд ₽</div>
+      <div class="chart-box"><canvas id="chartDynamics" role="img" aria-label="Столбчатая диаграмма: объём рынка полиграфии России 2023 — около 610 млрд рублей, 2024 — 714,44 млрд рублей, 2025 — 707,85 млрд рублей"></canvas></div>
+    </div>
+    <div>
+      <div class="chart-title">Структура рынка по сегментам, 2025</div>
+      <div class="chart-box"><canvas id="chartStructure" role="img" aria-label="Круговая диаграмма структуры рынка полиграфии: прочие виды полиграфии 38,1%, упаковка и тара 26,6%, прочие изделия из бумаги и картона 15,3%, издание книг 15,3%, газеты 2,6%, журналы 0,9%, прочая издательская деятельность 0,7%, допечатная подготовка 0,5%"></canvas></div>
+      <div class="legend-row" id="structureLegend"></div>
+    </div>
+  </div>
+
+  <div class="problems-box">
+    <h3>Что толкает типографии искать новые ниши</h3>
+    <ul>
+      <li>Падение спроса на классику: реклама −4,7%, журналы −4,2%, газеты около нуля.</li>
+      <li>Рост цен на бумагу, энергию и логистику вслед за перестройкой цепочек поставок на Азию.</li>
+      <li>Импортозависимость: до 90% самоклеящихся материалов и около 62% мелованной бумаги — импорт.</li>
+      <li>Кадровый дефицит операторов ЦПМ и препресс-инженеров.</li>
+      <li>Фрагментация рынка и демпинг в массовых сегментах.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-matrix">
+  <div class="section-head"><span class="regmark"></span><h2>Карта трендов</h2></div>
+  <p class="section-note">Ось X — насколько тренд уже распространён в России (зрелость), ось Y — потенциал роста. Это экспертная качественная оценка, синтезированная из пяти источников, а не точная статистика. Верхний левый угол — то, что только зарождается, но обещает больше всего: именно туда стоит смотреть в первую очередь. Кликните по точке, чтобы увидеть описание.</p>
+  <div class="matrix-legend">
+    <span><span class="dot" style="background:#0092C7"></span>уже растёт в России</span>
+    <span><span class="tri"></span>мировое ноу-хау (в основном Китай)</span>
+  </div>
+  <div class="chart-box" style="height:420px;"><canvas id="chartMatrix" role="img" aria-label="Точечная диаграмма трендов рынка полиграфии по осям зрелость и потенциал, 16 точек"></canvas></div>
+  <div class="detail-panel" id="matrixDetail"><div class="dp-placeholder">Кликните по точке на графике, чтобы посмотреть описание тренда.</div></div>
+</section>
+
+<section class="tab-panel" id="tab-niches">
+  <div class="section-head"><span class="regmark"></span><h2>Ниши и услуги</h2></div>
+  <p class="section-note">Фильтруйте по категории, чтобы увидеть только нужный срез.</p>
+  <div class="filter-row" id="nicheFilters"></div>
+  <div class="cards-grid" id="nicheCards"></div>
+</section>
+
+<section class="tab-panel" id="tab-cases">
+  <div class="section-head"><span class="regmark"></span><h2>Кейсы компаний</h2></div>
+  <p class="section-note">19 подтверждённых случаев из открытых источников. Публичных финансовых показателей у большинства нет — это честное ограничение отрасли, а не пробел сбора данных.</p>
+  <div class="search-row">
+    <input type="text" id="caseSearch" placeholder="Поиск по названию, региону, сути изменений…">
+  </div>
+  <div class="filter-row" id="caseFilters"></div>
+  <div class="table-wrap">
+    <table id="casesTable">
+      <thead><tr><th>Компания</th><th>Регион</th><th>Что изменили</th><th>Источник</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-world">
+  <div class="section-head"><span class="regmark"></span><h2>Мировое ноу-хау</h2></div>
+  <p class="section-note">В приоритете — Китай как крупнейший мировой хаб печати и упаковки. Столбец «потенциал в России» — качественная оценка на основе источников. Фильтруйте по уровню потенциала.</p>
+  <div class="filter-row" id="worldFilters"></div>
+  <div class="table-wrap">
+    <table id="worldTable">
+      <thead><tr><th>Ноу-хау</th><th>Суть</th><th>Где используется</th><th>Потенциал в РФ</th><th>Барьеры</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-top10">
+  <div class="section-head"><span class="regmark"></span><h2>Топ-10 перспективных направлений</h2></div>
+  <p class="section-note">Ранжировано по числу независимых исследований (из 5), где встречается идея — это честная, проверяемая метрика консенсуса, а не выдуманный процент. Кликните по столбцу, чтобы увидеть обоснование.</p>
+  <div class="chart-box top10"><canvas id="chartTop10" role="img" aria-label="Горизонтальная столбчатая диаграмма топ-10 трендов рынка полиграфии, ранжированных по числу источников из пяти, где встречается идея"></canvas></div>
+  <div class="detail-panel" id="top10Detail"><div class="dp-placeholder">Кликните по столбцу, чтобы увидеть обоснование направления.</div></div>
+</section>
+
+<section class="tab-panel" id="tab-risks">
+  <div class="section-head"><span class="regmark"></span><h2>Риски и барьеры</h2></div>
+  <p class="section-note">Что может затормозить реализацию перечисленных направлений.</p>
+  <div class="risk-grid" id="riskGrid"></div>
+</section>
+
+<section class="tab-panel" id="tab-sources">
+  <div class="section-head"><span class="regmark"></span><h2>Источники</h2></div>
+  <p class="section-note">Материал собран пятью независимыми ИИ-исследованиями по открытым источникам, актуальным на конец 2025 — начало 2026 года.</p>
+  <div class="sources-cols">
+    <ul>
+      <li>TAdviser — «Полиграфическое производство в России» (данные ГидМаркет/Росстат)</li>
+      <li>Printech-expo.ru — «Рынок печати в России 2024–2025», материалы Printech 2025/2026</li>
+      <li>Gidmark.ru — анализ роста рынка</li>
+      <li>Росстат, 6Wresearch, AnalyticResearchGroup, Alto Consulting Group</li>
+      <li>РБК Компании — кейс «Онланта» / Better Chance</li>
+      <li>Коммерсантъ — интервью с «Парето-Принт», «Альпина», «Прайм-Принт Москва», «Курсив»</li>
+      <li>PrintIndustry.ru, Printdaily.ru, Pechatnick.com — отраслевые порталы</li>
+      <li>gorodn.ru — кейс типографии «Молот»</li>
+    </ul>
+    <ul>
+      <li>Сайты компаний: First Print, WOWpacks, GGPack, ГофроМир, Yarpk, 381artwork, Printdepo, PrintX, «Седьмой Легион», студия FORMA</li>
+      <li>PrintManager / PrintSite / Giprint ERP / 1С:Полиграфия — решения автоматизации</li>
+      <li>drupa.com, Packaging Europe — мировые тренды и выставки</li>
+      <li>Alibaba/1688-экосистема — мировые B2B-платформы упаковки</li>
+      <li>НАП, ГИПП, Межрегиональная ассоциация полиграфистов — отраслевые ассоциации</li>
+      <li>Retail.ru, VC.ru, Habr — e-commerce и digital-контекст</li>
+      <li>TAdviser — Managed Content Services, Konica Minolta Business Solutions Russia</li>
+      <li>Data Bridge Market Research, CyberLeninka — международная аналитика умной упаковки</li>
+    </ul>
+  </div>
+  <p class="footnote">Оценки зрелости и потенциала на карте трендов и в топ-10 — качественный синтез, а не измеренные показатели: там, где источники не приводят точных цифр, это указано явно. Данные актуальны на момент сбора (конец 2025 — начало 2026) и не отражают событий после этой даты.</p>
+</section>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var INK='#1C1A17', INK_SOFT='#5B564C', LINE='#D9D2C2', CYAN='#0092C7', MAGENTA='#C4006A', YELLOW='#C8930A';
+
+var trendMatrix=[
+{n:'Упаковка для маркетплейсов',x:4,y:5,c:'ru',d:'Главный драйвер рынка: 26,6% всей полиграфии РФ, спрос растёт вместе с e-commerce (+32% за 9 мес. 2025).'},
+{n:'Web-to-Print и CRM-автоматизация',x:4,y:3,c:'ru',d:'Онлайн-калькуляторы и интеграции с CRM (Битрикс24, 1С:Полиграфия) стали базовым условием конкурентоспособности, а не преимуществом.'},
+{n:'Микротиражи и персонализация',x:3,y:4,c:'ru',d:'Модель «1 событие = 1 тираж» вытесняет заказы «впрок»: выборочный УФ-лак, конгрев, именные рассылки.'},
+{n:'Маркировка «Честный знак» как сервис',x:2,y:4,c:'ru',d:'Типографии встраивают прямую печать Data Matrix и берут на себя генерацию и валидацию кодов для FMCG и фармы.'},
+{n:'Эко-материалы по умолчанию',x:2,y:4,c:'ru',d:'FSC-бумага и водные краски переходят из маркетинга в условие допуска к тендерам и корпоративным заказчикам.'},
+{n:'Гибридные производственные линии',x:2,y:3,c:'ru',d:'Совмещение флексо, цифровой печати и отделки (фольга, высечка) в одном технологическом цикле.'},
+{n:'POS, мерч и DTF/UV-печать',x:3,y:3,c:'ru',d:'Печать на текстиле, дереве, пластике без предварительной подготовки — типография как «фабрика брендирования».'},
+{n:'B2B-подписка (Print-as-a-Service)',x:2,y:4,c:'ru',d:'Фиксированный ежемесячный платёж за объём печати вместо разовых заявок; типография хранит запасы и логистику.'},
+{n:'Собственный бренд и D2C',x:2,y:3,c:'ru',d:'Типография выпускает и продаёт товары под своей маркой (блокноты, крафт-упаковка) через маркетплейсы.'},
+{n:'Умная упаковка NFC/RFID',x:1,y:4,c:'global',d:'В Китае и ЕС — стандарт для FMCG и люкса. В РФ единичные пилоты, барьер — стоимость меток.'},
+{n:'Web-to-Pack платформы полного цикла',x:1,y:5,c:'global',d:'3D-конструктор упаковки на сайте с автоматическим расчётом прочности и раскроя без участия менеджера (аналог PackMage, Packmojo).'},
+{n:'Single-Pass печать для гофрокартона',x:1,y:5,c:'global',d:'Китайские комплексы (Hanway, Hanglory) печатают микротиражи коробок без клише и штампов на скорости обычной флексомашины.'},
+{n:'Кластеризация малых типографий',x:1,y:3,c:'global',d:'Пример г. Байбу (Китай): около 300 предприятий образуют полную цепочку от чернил до доставки.'},
+{n:'B2B-маркетплейс упаковки',x:1,y:3,c:'global',d:'Площадки по типу 1688/Alibaba, где мелкие типографии работают как «фабрики на платформе».'},
+{n:'Голографическая антиконтрафактная печать',x:1,y:2,c:'global',d:'Лазерные 3D-изображения прямо на бумаге без доп. материалов — нишевый сегмент премиальной упаковки.'},
+{n:'AI-автоматизация препресса',x:2,y:3,c:'global',d:'Модули (Esko, Hybrid Software) сами исправляют ошибки макета и снижают расход краски до 20%.'}
+];
+
+var niches=[
+{t:'Упаковка и этикетка для e-commerce',tags:['ecommerce'],d:'Гофрокороба, брендированный скотч, защитная упаковка под требования Wildberries, Ozon и Яндекс Маркета. Крупнейший и наиболее быстрорастущий сегмент рынка.'},
+{t:'Малотиражная и персонализированная печать',tags:['ecommerce','automation'],d:'Цифровая печать вытесняет офсет в тиражах до 2000 экземпляров. Персонализация — именные рассылки, уникальные QR-коды, индивидуальный дизайн.'},
+{t:'POS-материалы, мерч и DTF/UV-печать',tags:['b2b'],d:'Воблеры, шелфтокеры, тейбл-тенты, печать на любых поверхностях без предварительной подготовки для сувенирки и HR-брендинга.'},
+{t:'Широкоформатная печать и интерьеры',tags:['b2b'],d:'Наружная реклама, оформление торговых точек и офисов. Стабильный, но высококонкурентный сегмент без выраженного роста.'},
+{t:'Цифровая маркировка и «умные» коды',tags:['digital','b2b'],d:'Прямое нанесение Data Matrix «Честный знак», QR как стандарт коммуникации с покупателем, первые пилоты NFC/RFID.'},
+{t:'Экопечать и устойчивые материалы',tags:['eco'],d:'FSC-сертификация, водные краски, отказ от пластиковой ламинации в пользу дисперсионных лаков — уже требование части тендеров.'},
+{t:'Гибридные и комбинированные производства',tags:['automation'],d:'Печать, отделка (фольга, высечка) и простая сборка в одном цикле — сокращает сроки и издержки на малых тиражах.'},
+{t:'Автоматизация и «умные» типографии',tags:['automation'],d:'Web-to-print платформы, онлайн-калькуляторы, ERP-интеграции (1С:Полиграфия) — необходимый минимум для конкуренции.'},
+{t:'Сервисная и подписная модель для B2B',tags:['b2b'],d:'SLA-контракты и аутсорсинг печатной инфраструктуры корпоративных клиентов вместо разовых заказов.'},
+{t:'Собственные бренды и D2C-продукты',tags:['ecommerce'],d:'Типография выходит на маркетплейсы как продавец собственных товаров: канцелярия, декор, подарочная упаковка.'}
+];
+var nicheCatNames={ecommerce:'E-commerce',b2b:'B2B',eco:'Экология',automation:'Автоматизация',digital:'Digital'};
+
+var cases=[
+{c:'Delfin Industry',r:'Москва',ch:'Запустили гибридную этикеточную линию HanLabel: флексо + холодная и 3D цифровая фольга + полуротационная высечка.',s:'PrintIndustry.ru, ноябрь 2025',tag:'оборудование'},
+{c:'«Онланта» / Better Chance',r:'Москва',ch:'Переход от разового обслуживания к долгосрочному аутсорсингу печатной инфраструктуры после ухода зарубежного вендора.',s:'РБК Компании, июнь 2025',tag:'аутсорсинг'},
+{c:'Типография «Молот»',r:'Россия',ch:'Запустили производство эковаты из макулатуры как дополнительное направление.',s:'gorodn.ru, август 2025',tag:'эко'},
+{c:'TCS',r:'Россия',ch:'Web-to-print платформа: более 22 000 заказов в месяц на сумму свыше 120 млн рублей.',s:'Printdaily.ru, ноябрь 2025',tag:'автоматизация'},
+{c:'МДМпринт',r:'Москва',ch:'Франчайзинговая сеть копицентров: 80% заказов на месте, 20% сложных — в центральный хаб.',s:'Pechatnick.com',tag:'автоматизация'},
+{c:'Презент Упаковка / ML Group',r:'Тульская обл.',ch:'Установили УФ-LED системы Domino для прямой печати кодов Data Matrix «Честный знак» на фольге и плёнке.',s:'Материалы проекта «Честный знак»',tag:'маркировка'},
+{c:'First Print',r:'Москва',ch:'Запустили профильное направление специализированной гофроупаковки под регламенты Wildberries и Ozon.',s:'Сайт компании, e-commerce кейсы',tag:'маркетплейсы'},
+{c:'Printdepo',r:'Москва',ch:'Печать на NFC-бумаге и метках NTAG213/215/216 для интерактивных коммуникаций брендов.',s:'Технологические обзоры Printdepo',tag:'маркировка'},
+{c:'Опт-Полиграф',r:'Регион. филиалы',ch:'Переход на SaaS Web-to-Print (TCS): тарифы 3990–43990 ₽/мес плюс роялти 1,9–4,9% с оборота.',s:'B2B-платформа Opt-Poligraf',tag:'автоматизация'},
+{c:'«Седьмой Легион»',r:'Екатеринбург',ch:'Сдвиг фокуса с офсетной печати на цифровую, УФ- и широкоформатную, ставка на короткие тиражи.',s:'Отраслевой анализ компании, 2025–2026',tag:'оборудование'},
+{c:'Студия FORMA',r:'Москва',ch:'Продукт «Marketplace Kit» — фиксированный пакет услуг для селлеров: дизайн упаковки и карточек товара.',s:'Публичные кейсы студии',tag:'маркетплейсы'},
+{c:'Konica Minolta Business Solutions Russia',r:'Россия',ch:'Рост выручки за счёт аутсорсинга печати (Managed Content Services) и подписных B2B-моделей.',s:'TAdviser, 2024–2025',tag:'аутсорсинг'},
+{c:'«Парето-Принт»',r:'Москва',ch:'Переход на оборудование и запчасти из Китая вместо Европы; сроки поставок выросли с недели до нескольких месяцев.',s:'Коммерсантъ, интервью гендиректора',tag:'оборудование'},
+{c:'Издательская группа «Альпина»',r:'Москва',ch:'Адаптация цепочек поставок под новые каналы, риски вторичных санкций при работе с Китаем.',s:'Коммерсантъ, интервью директора по производству',tag:'оборудование'},
+{c:'«Прайм-Принт Москва»',r:'Москва',ch:'Поиск замены европейским комплектующим через китайских партнёров; сложности с платежами в юанях.',s:'Коммерсантъ, интервью коммерческого директора',tag:'оборудование'},
+{c:'«Принт Элит»',r:'Москва',ch:'Комплексное цифровое производство упаковки и этикеток «под ключ».',s:'Участник Printech 2026',tag:'маркетплейсы'},
+{c:'«А-Цифра»',r:'Москва',ch:'Продвижение экологичной печати: дисперсионные лаки, био-ламинирование, отказ от пластиковой ламинации.',s:'Собственный блог компании',tag:'эко'},
+{c:'PrintX',r:'Санкт-Петербург',ch:'Локальное производство УФ-, DTF- и экосольвентных принтеров как альтернатива импортному оборудованию.',s:'Сайт компании',tag:'оборудование'},
+{c:'SL Print',r:'Москва',ch:'Специализация на блокнотах с логотипом на заказ: тиснение фольгой, ламинация, фигурная высечка.',s:'Отраслевой обзор',tag:'мерч'}
+];
+var caseTagNames={'маркетплейсы':'Маркетплейсы','автоматизация':'Автоматизация','маркировка':'Маркировка','эко':'Эко','оборудование':'Оборудование','аутсорсинг':'Аутсорсинг','мерч':'Мерч'};
+
+var worldKnowHow=[
+{n:'C2M/S2b2C-платформы малых тиражей',e:'Модель «онлайн-заказ → сеть фабрик → доставка» без участия менеджера.',w:'Китай (益好, 小猴云印)',p:'Высокий',b:'Нужна сеть производства и интеграция с маркетплейсами.'},
+{n:'Облачные Web-to-Pack платформы полного цикла',e:'3D-конструктор упаковки, расчёт прочности и раскроя, отправка на печать без менеджера.',w:'Китай, ЕС (PackMage)',p:'Высокий',b:'Высокие IT-инвестиции, консерватизм крупных заказчиков.'},
+{n:'Single-Pass печать для гофрокартона',e:'Скорость до 180 м/мин, встроенная высечка и слотирование, микротиражи без клише и штампов.',w:'Китай (Hanway, Hanglory)',p:'Очень высокий',b:'Высокий CAPEX, зависимость от печатных головок Kyocera.'},
+{n:'RFID в структуре упаковки',e:'Считывание целой паллеты товара за 1–2 секунды при провозе через арочный портал на складе.',w:'Китай, ЕС',p:'Очень высокий',b:'Себестоимость метки, неприемлема для дешёвых FMCG-товаров.'},
+{n:'Умная упаковка NFC / IoT',e:'Метки для антиконтрафакта, трекинга и интерактива — тап телефоном открывает контент.',w:'Китай (~150 млрд юаней рынок), ЕС, США',p:'Средний',b:'Стоимость чипов, низкая готовность масс-рынка платить.'},
+{n:'Сверхкомпактные цифровые машины',e:'Компактные ЦПМ для малых и средних типографий, делающих первые шаги в цифровую печать.',w:'Китай (Hanglory, Hongbo)',p:'Высокий',b:'Стоимость оборудования, сервисная поддержка, логистика.'},
+{n:'Платформы «печать как сервис»',e:'Автоматизированная цепочка: клиент грузит дизайн — платформа печатает, упаковывает и отправляет.',w:'США, ЕС (Printful, Printify)',p:'Высокий',b:'Инвестиции в IT и логистику, конкуренция с сервисами маркетплейсов.'},
+{n:'Автоматизированные фабрики полного цикла',e:'CAD/CAM-станки, многослойное ламинирование, сокращение отходов до 40%.',w:'Китай (Hangzhou Guolv Printing)',p:'Высокий',b:'Стоимость оборудования, нехватка квалифицированных операторов.'},
+{n:'Кластеризация малых типографий',e:'Около 300 предприятий образуют полную цепочку: чернила → бумага → печать → доставка.',w:'Китай, г. Байбу',p:'Средний',b:'Отсутствие традиции кооперации, логистика между регионами.'},
+{n:'B2B-маркетплейс упаковки',e:'Мелкие типографии работают как «фабрики на платформе» с мгновенным расчётом и доставкой.',w:'Китай (1688, Alibaba)',p:'Средний',b:'Нужна стандартизация продукции, привычка к закупкам через личные связи.'},
+{n:'6–8-цветная печать со спецэффектами',e:'Расширенная палитра (металлики, неон), печать на нестандартных материалах для премиального сегмента.',w:'Китай и мировой рынок',p:'Высокий',b:'Стоимость оборудования, обучение операторов.'},
+{n:'UV DTF-печать на любых поверхностях',e:'Печать логотипов без предварительной подготовки — на текстиле, коже, дереве, пластике.',w:'Китай, массовый тренд 2024–2025',p:'Высокий',b:'Конкуренция с готовым импортом сувенирной продукции.'},
+{n:'Голографическая антиконтрафактная печать',e:'Лазерные 3D-изображения прямо на бумаге без дополнительных материалов.',w:'Мировой тренд 2025',p:'Средний',b:'Дорогостоящее оборудование, узкий сегмент спроса.'},
+{n:'Антимикробные покрытия',e:'Чернила с бактерицидными свойствами для медицинских и офисных материалов.',w:'Южная Корея, Япония, ЕС',p:'Низкий',b:'В РФ нет регуляторной базы и массового спроса.'},
+{n:'Печатные фермы (FDM 3D-принтеры)',e:'Сотни и тысячи 3D-принтеров в одном производстве для массового выпуска.',w:'Китай',p:'Средний',b:'Высокие инвестиции, нехватка специалистов, неясный спрос.'},
+{n:'AI-автоматизация препресса',e:'ИИ-модули сами исправляют ошибки макета и оптимизируют раскладку, снижая расход краски до 20%.',w:'Мировой рынок (Esko, Hybrid Software)',p:'Средний',b:'Санкционные ограничения на зарубежное ПО.'}
+];
+
+var top10=[
+{n:'Упаковка и фулфилмент для маркетплейсов',count:5,pot:'Очень высокий',why:'Единственная идея, которая встречается во всех пяти независимых исследованиях. Прямая связь с ростом e-commerce (+32%) и долей 26,6% рынка.'},
+{n:'Автоматизация: Web-to-Print и CRM',count:5,pot:'Высокий',why:'Тоже упомянута всеми пятью источниками — но как база выживания, а не как отличие: без неё типография проигрывает по скорости и цене.'},
+{n:'Умная упаковка NFC / RFID',count:5,pot:'Средний',why:'Встречается во всех отчётах, но почти везде — как нишевое, точечное направление, а не массовый драйвер сегодня.'},
+{n:'Микротиражи и персонализация',count:4,pot:'Высокий',why:'Смена модели потребления с «печати впрок» на «1 событие — 1 тираж»: выборочный УФ-лак, конгрев, именные тиражи.'},
+{n:'Экопечать и материалы по умолчанию',count:4,pot:'Высокий',why:'FSC-бумага и водные краски переходят из маркетингового хода в условие допуска на тендеры и к крупным заказчикам.'},
+{n:'Собственный бренд и D2C',count:4,pot:'Средний',why:'Типография перестаёт быть только подрядчиком и выходит на маркетплейсы как производитель своих товаров.'},
+{n:'Кластеризация и партнёрские сети малых типографий',count:4,pot:'Средний',why:'Модели hub-and-spoke, франчайзинга и кооперации помогают фрагментированному рынку (90% игроков — малый бизнес) конкурировать с крупными.'},
+{n:'Web-to-Pack платформы полного цикла',count:3,pot:'Очень высокий',why:'Зарубежный опыт (Китай, ЕС): 3D-конструктор упаковки на сайте без менеджера. В РФ практически не представлено.'},
+{n:'Оборудование нового поколения (Single-Pass, DTF, спецэффекты)',count:3,pot:'Высокий',why:'Компактные и высокоскоростные китайские машины закрывают нишу микротиражей, которую крупные игроки не берут.'},
+{n:'Маркировка «Честный знак» как отдельная услуга',count:3,pot:'Высокий',why:'Типография становится не просто печатником, а технологическим интегратором маркировки для FMCG и фармы.'}
+];
+
+var risks=[
+{t:'Импортозависимость расходников',d:'До 90% самоклеящихся материалов и около 62% мелованной бумаги — импорт, преимущественно из Китая.'},
+{t:'Рост себестоимости',d:'Стоимость услуг типографий выросла минимум на 20% за год.'},
+{t:'Дефицит запчастей',d:'С проблемой столкнулись 42% опрошенных компаний отрасли.'},
+{t:'Проблемы с платежами',d:'Китайские банки отказываются от расчётов в юанях из-за вторичных санкций, сроки поставок выросли с недели до нескольких месяцев.'},
+{t:'Кадровый голод',d:'Нехватка операторов ЦПМ и препресс-инженеров подталкивает к автоматизации не от выбора, а от нужды.'},
+{t:'Фрагментация и демпинг',d:'До 90% типографий — малый бизнес до 12 человек; конкуренция ведёт к демпингу в массовых сегментах.'},
+{t:'Падение рентабельности',d:'Средняя рентабельность в отрасли снизилась с 10–15% до 5–7% за пять лет.'},
+{t:'Падение классических сегментов',d:'Рекламная продукция −4,7%, журналы −4,2%, книги дорожают на фоне падения покупательского спроса.'},
+{t:'Высокий порог входа в передовые технологии',d:'Single-Pass печать и интеграция RFID требуют капитальных затрат, недоступных большинству малых типографий.'},
+{t:'Регуляторные и инфраструктурные пробелы',d:'Для NFC/RFID и эко-стандартов в РФ пока нет единой нормативной базы и инфраструктуры считывания и переработки.'}
+];
+
+function potBadgeClass(p){
+  if(p==='Очень высокий')return 'badge-vhigh';
+  if(p==='Высокий')return 'badge-high';
+  if(p==='Средний')return 'badge-mid';
+  return 'badge-low';
+}
+
+document.getElementById('tabs').addEventListener('click',function(e){
+  var btn=e.target.closest('.tabbtn');
+  if(!btn)return;
+  document.querySelectorAll('.tabbtn').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  btn.classList.add('active');
+  document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+});
+
+var structureData=[38.1,26.6,15.3,15.3,2.6,0.9,0.7,0.5];
+var structureLabels=['Прочие виды полиграфии','Упаковка и тара с печатью','Прочие изделия из бумаги/картона','Издание книг','Издание газет','Издание журналов','Прочая издательская деятельность','Допечатная подготовка'];
+var structureColors=['#5B564C','#0092C7','#B7AF98','#D6698F','#C8930A','#8E8672','#C9C2AE','#A79F89'];
+
+new Chart(document.getElementById('chartDynamics'),{
+  type:'bar',
+  data:{labels:['2023','2024','2025'],datasets:[{label:'Объём рынка, млрд ₽',data:[610,714.44,707.85],backgroundColor:CYAN,borderRadius:3,maxBarThickness:70}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ctx.parsed.y.toLocaleString('ru-RU')+' млрд ₽';}}}},scales:{y:{grid:{color:'#E7E1D3'},ticks:{color:INK_SOFT}},x:{grid:{display:false},ticks:{color:INK_SOFT}}}}
+});
+
+new Chart(document.getElementById('chartStructure'),{
+  type:'doughnut',
+  data:{labels:structureLabels,datasets:[{data:structureData,backgroundColor:structureColors,borderColor:'#FBF9F4',borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+ctx.parsed+'%';}}}}}
+});
+var legendHtml='';
+structureLabels.forEach(function(l,i){legendHtml+='<span><span class="dot" style="background:'+structureColors[i]+'"></span>'+l+' — '+structureData[i]+'%</span>';});
+document.getElementById('structureLegend').innerHTML=legendHtml;
+
+var quadrantPlugin={
+  id:'quadrantPlugin',
+  beforeDatasetsDraw:function(chart){
+    var ctx=chart.ctx, xs=chart.scales.x, ys=chart.scales.y;
+    var xMid=xs.getPixelForValue(3), yMid=ys.getPixelForValue(3);
+    ctx.save();
+    ctx.strokeStyle='#D9D2C2';
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(xMid,ys.top);ctx.lineTo(xMid,ys.bottom);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(xs.left,yMid);ctx.lineTo(xs.right,yMid);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font='11px IBM Plex Mono';
+    ctx.fillStyle='#C4006A';
+    ctx.fillText('зарождающиеся и перспективные',xs.left+8,ys.top+14);
+    ctx.fillStyle='#8A8477';
+    ctx.fillText('уже стандарт',xMid+8,ys.top+14);
+    ctx.fillText('нишевое / стабильное',xMid+8,ys.bottom-8);
+    ctx.fillText('экспериментальное',xs.left+8,ys.bottom-8);
+    ctx.restore();
+  }
+};
+
+var matrixDetail=document.getElementById('matrixDetail');
+function showMatrixDetail(item){
+  matrixDetail.innerHTML='<div class="dp-title">'+item.n+'</div><div class="dp-body">'+item.d+'</div>';
+}
+var ruPoints=trendMatrix.filter(function(t){return t.c==='ru';});
+var globalPoints=trendMatrix.filter(function(t){return t.c==='global';});
+var chartMatrix=new Chart(document.getElementById('chartMatrix'),{
+  type:'scatter',
+  data:{datasets:[
+    {label:'Россия — уже растёт',data:ruPoints.map(function(t){return{x:t.x,y:t.y,item:t};}),backgroundColor:CYAN,pointStyle:'circle',pointRadius:8,pointHoverRadius:10},
+    {label:'Мировое ноу-хау',data:globalPoints.map(function(t){return{x:t.x,y:t.y,item:t};}),backgroundColor:MAGENTA,pointStyle:'triangle',pointRadius:9,pointHoverRadius:11}
+  ]},
+  plugins:[quadrantPlugin],
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    layout:{padding:20},
+    scales:{
+      x:{min:0.3,max:5.7,title:{display:true,text:'Зрелость в России',color:INK_SOFT},grid:{color:'#E7E1D3'},ticks:{color:INK_SOFT,stepSize:1}},
+      y:{min:0.3,max:5.7,title:{display:true,text:'Потенциал роста',color:INK_SOFT},grid:{color:'#E7E1D3'},ticks:{color:INK_SOFT,stepSize:1}}
+    },
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:function(ctx){return ctx.raw.item.n;}}}
+    },
+    onClick:function(evt){
+      var pts=chartMatrix.getElementsAtEventForMode(evt,'nearest',{intersect:true},true);
+      if(pts.length){
+        var ds=pts[0].datasetIndex, idx=pts[0].index;
+        showMatrixDetail(chartMatrix.data.datasets[ds].data[idx].item);
+      }
+    }
+  }
+});
+
+var nicheFiltersEl=document.getElementById('nicheFilters');
+var activeNicheFilter='all';
+var filterBtns='<button class="filter-btn active" data-f="all">Все</button>';
+Object.keys(nicheCatNames).forEach(function(k){filterBtns+='<button class="filter-btn" data-f="'+k+'">'+nicheCatNames[k]+'</button>';});
+nicheFiltersEl.innerHTML=filterBtns;
+function renderNiches(){
+  var grid=document.getElementById('nicheCards');
+  var list=niches.filter(function(n){return activeNicheFilter==='all'||n.tags.indexOf(activeNicheFilter)!==-1;});
+  grid.innerHTML=list.map(function(n){
+    var tags=n.tags.map(function(t){return '<span class="tag">'+nicheCatNames[t]+'</span>';}).join('');
+    return '<div class="regcard"><div class="card-title">'+n.t+'</div><div class="card-desc">'+n.d+'</div><div class="card-tags">'+tags+'</div></div>';
+  }).join('');
+}
+nicheFiltersEl.addEventListener('click',function(e){
+  var b=e.target.closest('.filter-btn');if(!b)return;
+  nicheFiltersEl.querySelectorAll('.filter-btn').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');
+  activeNicheFilter=b.dataset.f;
+  renderNiches();
+});
+renderNiches();
+
+var caseFiltersEl=document.getElementById('caseFilters');
+var activeCaseFilter='all';
+var caseFilterBtns='<button class="filter-btn active" data-f="all">Все</button>';
+Object.keys(caseTagNames).forEach(function(k){caseFilterBtns+='<button class="filter-btn" data-f="'+k+'">'+caseTagNames[k]+'</button>';});
+caseFiltersEl.innerHTML=caseFilterBtns;
+function renderCases(){
+  var q=document.getElementById('caseSearch').value.trim().toLowerCase();
+  var tbody=document.querySelector('#casesTable tbody');
+  var list=cases.filter(function(c){
+    var matchesTag=activeCaseFilter==='all'||c.tag===activeCaseFilter;
+    var hay=(c.c+' '+c.r+' '+c.ch).toLowerCase();
+    var matchesQuery=q===''||hay.indexOf(q)!==-1;
+    return matchesTag&&matchesQuery;
+  });
+  tbody.innerHTML=list.map(function(c){
+    return '<tr><td class="company">'+c.c+'</td><td class="region">'+c.r+'</td><td>'+c.ch+'</td><td class="src">'+c.s+'</td></tr>';
+  }).join('')||'<tr><td colspan="4" style="color:var(--ink-faint);">Ничего не найдено.</td></tr>';
+}
+caseFiltersEl.addEventListener('click',function(e){
+  var b=e.target.closest('.filter-btn');if(!b)return;
+  caseFiltersEl.querySelectorAll('.filter-btn').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');
+  activeCaseFilter=b.dataset.f;
+  renderCases();
+});
+document.getElementById('caseSearch').addEventListener('input',renderCases);
+renderCases();
+
+var worldFiltersEl=document.getElementById('worldFilters');
+var activeWorldFilter='all';
+var worldLevels=['Очень высокий','Высокий','Средний','Низкий'];
+var worldFilterBtns='<button class="filter-btn active" data-f="all">Все</button>';
+worldLevels.forEach(function(l){worldFilterBtns+='<button class="filter-btn" data-f="'+l+'">'+l+'</button>';});
+worldFiltersEl.innerHTML=worldFilterBtns;
+function renderWorld(){
+  var tbody=document.querySelector('#worldTable tbody');
+  var list=worldKnowHow.filter(function(w){return activeWorldFilter==='all'||w.p===activeWorldFilter;});
+  tbody.innerHTML=list.map(function(w){
+    return '<tr><td class="company">'+w.n+'</td><td>'+w.e+'</td><td class="region">'+w.w+'</td><td><span class="badge '+potBadgeClass(w.p)+'">'+w.p+'</span></td><td style="color:var(--ink-soft);">'+w.b+'</td></tr>';
+  }).join('');
+}
+worldFiltersEl.addEventListener('click',function(e){
+  var b=e.target.closest('.filter-btn');if(!b)return;
+  worldFiltersEl.querySelectorAll('.filter-btn').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');
+  activeWorldFilter=b.dataset.f;
+  renderWorld();
+});
+renderWorld();
+
+var top10Detail=document.getElementById('top10Detail');
+function showTop10Detail(item,rank){
+  top10Detail.innerHTML='<div class="dp-title">#'+rank+' · '+item.n+'</div><div class="dp-body">'+item.why+' <span class="badge '+potBadgeClass(item.pot)+'" style="margin-left:8px;">потенциал: '+item.pot+'</span></div>';
+}
+var chartTop10=new Chart(document.getElementById('chartTop10'),{
+  type:'bar',
+  data:{
+    labels:top10.map(function(t){return t.n;}),
+    datasets:[{label:'Источников из 5',data:top10.map(function(t){return t.count;}),backgroundColor:MAGENTA,borderRadius:3,maxBarThickness:26}]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,maintainAspectRatio:false,
+    scales:{
+      x:{min:0,max:5,ticks:{stepSize:1,color:INK_SOFT},grid:{color:'#E7E1D3'},title:{display:true,text:'Число исследований из 5, где встречается идея',color:INK_SOFT}},
+      y:{ticks:{color:INK,font:{size:12}},grid:{display:false}}
+    },
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ctx.parsed.x+' из 5 источников';}}}},
+    onClick:function(evt){
+      var pts=chartTop10.getElementsAtEventForMode(evt,'nearest',{intersect:true},true);
+      if(pts.length){
+        var idx=pts[0].index;
+        showTop10Detail(top10[idx],idx+1);
+      }
+    }
+  }
+});
+
+document.getElementById('riskGrid').innerHTML=risks.map(function(r){
+  return '<div class="risk-item"><div class="rt">'+r.t+'</div><div class="rd">'+r.d+'</div></div>';
+}).join('');
+</script>
+</body>
+</html>
